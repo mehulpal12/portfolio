@@ -2,11 +2,11 @@
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const navLinks = [
 	{ name: "Home", href: "/" },
 	{ name: "About", href: "/about" },
-	{ name: "Experience", href: "/experience" },
 	{ name: "Skills", href: "/skills" },
 	{ name: "Projects", href: "/projects" },
 	{ name: "Contact", href: "/contact" },
@@ -35,9 +35,9 @@ const Navbar = () => {
 								variant="ghost"
 								className="text-white hover:bg-transparent hover:text-gray-400 hover:border rounded-lg text-sm"
 							>
-								<a href={link.href} className="text-[0.8rem]">
+								<Link href={link.href} className="text-[0.8rem]">
 									{link.name}
-								</a>
+								</Link>
 							</Button>
 						</li>
 					))}

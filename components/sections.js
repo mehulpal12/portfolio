@@ -6,20 +6,20 @@ const Sections = () => {
   useAnimatedColorChange('color-change', 2000);
   return (
     <>
-      <div className="relative min-h-screen w-full bg-black">
+      <div id='/' className="relative h-screen w-full bg-black">
         <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-        <div className="flex  flex-col items-center pt-8 w-full px-4 sm:px-8 md:px-16">
+        <div className="flex  flex-col items-center md:pt-24 w-full px-4 sm:px-8 md:px-16">
           <button  className="border-4 border-purple-400 text-white px-8 sm:px-12 md:px-16 py-2 rounded-full font-semibold mb-6 transition-all duration-200 hover:bg-purple-400 hover:text-black hover:scale-105 shadow-lg hover:shadow-purple-400/40 text-base sm:text-lg md:text-xl">
             Welcome to My
             <span className="color-change"> Universe</span>
           </button>
-          <h1  className="text-white font-bold mb-3 text-3xl color-change sm:text-5xl md:text-7xl text-center">
+          <h1  className="text-white font-bold mb-3 text-3xl color-change sm:text-5xl md:text-9xl text-center">
             Frontend Developer
           </h1>
-          <h2 className="text-gray-300 font-bold mb-6 color-change text-2xl sm:text-4xl md:text-6xl text-center">
+          <h2 className="text-gray-300 font-bold mb-6 color-change text-2xl sm:text-4xl md:text-7xl text-center">
             & Creative Coder
           </h2>
-          <p className="max-w-2xl text-center text-gray-200 text-base sm:text-lg md:text-xl">
+          <p className="max-w-2xl text-center text-gray-200 text-base sm:text-lg md:text-2xl">
             I create stunning, responsive websites and applications that not only look great but also provide an exceptional user experience. My passion lies in crafting clean, efficient code and beautiful designs that bring ideas to life.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 w-full justify-center items-center">
