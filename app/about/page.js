@@ -14,7 +14,7 @@ const About = () => {
         <div className="absolute animate-spin-slow bg-blue-400 opacity-10 rounded-full w-80 h-80 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-2xl" />
       </div>
       <div className="relative z-10 max-w-2xl mx-auto p-8 bg-black/60 rounded-3xl shadow-2xl border border-purple-900 backdrop-blur-md animate-fade-in-up">
-        <h1 className="text-8xl sm:text-5xl font-extrabold text-white mb-4 text-center animate-slide-in ">Hi, I'm<span className="color-change text-6xl"> Mehul Pal</span></h1>
+        <h1 className="text-8xl sm:text-5xl font-extrabold text-white mb-4 text-center animate-slide-in ">Hi, I am<span className="color-change text-6xl"> Mehul Pal</span></h1>
         <h2 className="text-xl sm:text-2xl font-semibold text-purple-300 mb-6 text-center animate-slide-in delay-200">Frontend Developer & Creative Coder</h2>
         <p className="text-gray-200 text-lg sm:text-xl leading-relaxed mb-8 text-center animate-fade-in delay-400">
           I am passionate about building beautiful, performant, and accessible web experiences. With a strong foundation in React, Next.js, and modern CSS, I love turning ideas into interactive, user-friendly products. My approach blends clean code, creative design, and a relentless drive to learn and grow.
