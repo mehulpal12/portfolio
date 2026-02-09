@@ -6,7 +6,7 @@ const Sections = () => {
   useAnimatedColorChange('color-change', 2000);
   return (
     <>
-      <div id='/' className="relative h-screen w-full bg-black">
+      <div id='/' className=" w-full bg-black h-full relative overflow-hidden ">
         <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
         <div className="flex  flex-col items-center md:pt-24 w-full px-4 sm:px-8 md:px-16">
           <button  className="border-4 border-purple-400 text-white px-8 sm:px-12 md:px-16 py-2 rounded-full font-semibold mb-6 transition-all duration-200 hover:bg-purple-400 hover:text-black hover:scale-105 shadow-lg hover:shadow-purple-400/40 text-base sm:text-lg md:text-xl">
@@ -14,13 +14,13 @@ const Sections = () => {
             <span className="color-change"> Universe</span>
           </button>
           <h1  className="text-white font-bold mb-3 text-3xl color-change sm:text-5xl md:text-9xl text-center">
-            Frontend Developer
+            Mern Stack Developer
           </h1>
           <h2 className="text-gray-300 font-bold mb-6 color-change text-2xl sm:text-4xl md:text-7xl text-center">
             & Creative Coder
           </h2>
           <p className="max-w-2xl text-center text-gray-200 text-base sm:text-lg md:text-2xl">
-            I create stunning, responsive websites and applications that not only look great but also provide an exceptional user experience. My passion lies in crafting clean, efficient code and beautiful designs that bring ideas to life.
+            I build scalable, responsive full-stack web applications using modern technologies like React, Next.js, Node.js, and MongoDB. I focus on writing clean, efficient code, designing robust APIs, and delivering high-performance user experiences that turn ideas into reliable, production-ready products.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 w-full justify-center items-center">
             <button className="relative border-4 border-purple-400 text-white px-8 sm:px-10 py-2 rounded-full font-semibold transition-all duration-200 hover:bg-purple-400 hover:text-black hover:scale-105 shadow-lg hover:shadow-purple-400/40 overflow-hidden group w-full sm:w-auto">

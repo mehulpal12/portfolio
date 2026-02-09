@@ -4,6 +4,23 @@ import useAnimatedColorChange from '@/lib/useAnimatedColorChange';
 
 const projects = [
   {
+  title: 'E-COMMERCE WEB APP',
+  description: 'A full-stack e-commerce platform with secure authentication, role-based access control, and complete product and order management. The application supports product browsing, cart functionality, and admin dashboards, with optimized image handling and scalable backend APIs for real-world use.',
+  tech: [
+    'React',
+    'Next.js',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'JWT Authentication',
+    'Cloudinary',
+    'Tailwind CSS'
+  ],
+  link: 'https://e-commerce-frontend-five-ruby.vercel.app/',
+  color: 'from-emerald-500 via-teal-500 to-cyan-400'
+},
+
+  {
     title: 'AI CHAT BOT',
     description: 'An AI-powered chatbot application built to provide real-time, human-like conversations. Designed with a clean interface, it leverages advanced natural language processing to answer queries, manage interactions, and enhance user experience. Scalable and customizable, the app is ideal for businesses, professionals, and learners seeking smart, automated assistance.',
     tech: ['React', 'Next.js', 'Tailwind CSS', 'GROQ API','SHADCN', 'CLERK AUTH'],
@@ -23,7 +40,7 @@ const projects = [
 const Projects = () => {
   useAnimatedColorChange('color-change', 2000);
   return (
-    <section className="relative min-h-screen w-full bg-black flex flex-col items-center justify-center overflow-hidden py-16">
+    <section id='projects' className="relative min-h-screen w-full bg-black flex flex-col items-center justify-center overflow-hidden py-16">
       {/* Animated grid background from section.js */}
       <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] z-0"></div>
       {/* Animated background shapes */}

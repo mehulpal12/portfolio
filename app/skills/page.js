@@ -1,6 +1,6 @@
 "use client"
 import React from "react";
-import { SiReact, SiNextdotjs, SiTailwindcss, SiJavascript, SiTypescript, SiRedux, SiFramer, SiHtml5, SiCss3, SiGit, SiFigma } from "react-icons/si";
+import { SiReact, SiNextdotjs, SiTailwindcss, SiJavascript, SiTypescript, SiRedux, SiFramer, SiHtml5, SiCss3, SiGit, SiFigma, SiNodedotjs, SiExpress, SiMongodb, SiPostman, SiJsonwebtokens, SiCloudinary, SiGithub, SiVercel, SiRender, SiDocker } from "react-icons/si";
 
 const skills = [
 	{ name: "React", color: "from-blue-500 to-cyan-400", icon: <SiReact />, percent: 90 },
@@ -14,11 +14,22 @@ const skills = [
 	{ name: "CSS3", color: "from-blue-400 to-blue-200", icon: <SiCss3 />, percent: 95 },
 	{ name: "Git", color: "from-red-500 to-orange-400", icon: <SiGit />, percent: 85 },
 	{ name: "Figma", color: "from-pink-400 to-pink-200", icon: <SiFigma />, percent: 75 },
+	{ name: "Node.js", color: "from-green-600 to-green-400", icon: <SiNodedotjs />, percent: 85 },
+  { name: "Express.js", color: "from-gray-700 to-gray-500", icon: <SiExpress />, percent: 85 },
+  { name: "MongoDB", color: "from-green-700 to-green-500", icon: <SiMongodb />, percent: 80 },
+  { name: "REST APIs", color: "from-indigo-500 to-blue-400", icon: <SiPostman />, percent: 85 },
+  { name: "JWT Authentication", color: "from-red-500 to-orange-400", icon: <SiJsonwebtokens />, percent: 60 },
+  { name: "Cloudinary", color: "from-blue-500 to-purple-400", icon: <SiCloudinary />, percent: 60 },
+   { name: "Git", color: "from-red-500 to-orange-400", icon: <SiGit />, percent: 60 },
+  { name: "GitHub", color: "from-gray-800 to-gray-600", icon: <SiGithub />, percent: 85 },
+  { name: "Postman", color: "from-orange-500 to-orange-300", icon: <SiPostman />, percent: 60 },
+  { name: "Vercel", color: "from-black to-gray-700", icon: <SiVercel />, percent: 60 },
+  { name: "Docker (Basic)", color: "from-blue-600 to-cyan-400", icon: <SiDocker />, percent: 40 },
 ];
 
 const Skills = () => {
 	return (
-		<section className="relative min-h-[60vh] w-full bg-black overflow-hidden">
+		<section className="relative min-h-[60vh] w-full bg-black overflow-hidden" id="skills">
 			<div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
 			<div className="relative z-10 flex flex-col items-center justify-center py-16 w-full">
 				<h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-8 text-center animate-fade-in-up">

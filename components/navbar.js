@@ -6,10 +6,10 @@ import Link from "next/link";
 
 const navLinks = [
 	{ name: "Home", href: "/" },
-	{ name: "About", href: "/about" },
-	{ name: "Skills", href: "/skills" },
-	{ name: "Projects", href: "/projects" },
-	{ name: "Contact", href: "/contact" },
+	{ name: "About", href: "#about" },
+	{ name: "Skills", href: "#skills" },
+	{ name: "Projects", href: "#projects" },
+	{ name: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
@@ -17,13 +17,13 @@ const Navbar = () => {
 
 	return (
 		<nav className="w-full bg-black text-white text-sm sticky top-0 z-50">
-			<div className="container mx-auto flex items-center justify-between py-1  text-sm">
+			<div className="container px-12 flex items-center justify-between py-1  text-sm">
 				{/* Left: Name */}
 				<div className="text-2xl text-orange-400 font-bold flex flex-col">
 					Mehul Pal
 					<span className="text-sm text-gray-200 font-light -mt-2">
 						{" "}
-						Frontend Developer
+						Full Stack Developer
 					</span>
 				</div>
 				{/* Desktop Nav */}

@@ -6,7 +6,7 @@ const About = () => {
   useAnimatedColorChange('color-change', 2000);
 
   return (
-    <section id="/about" className="relative min-h-screen w-full bg-gradient-to-br from-black via-[#1a1a2e] to-[#232526] flex items-center justify-center overflow-hidden">
+    <section id="about" className="relative min-h-screen w-full bg-gradient-to-br from-black via-[#1a1a2e] to-[#232526] flex items-center justify-center overflow-hidden">
       {/* Animated background shapes */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
         <div className="absolute animate-pulse-slow bg-purple-700 opacity-30 rounded-full w-72 h-72 -top-24 -left-24 blur-3xl" />
@@ -17,7 +17,7 @@ const About = () => {
         <h1 className="text-8xl sm:text-5xl font-extrabold text-white mb-4 text-center animate-slide-in ">Hi, I am<span className="color-change text-6xl"> Mehul Pal</span></h1>
         <h2 className="text-xl sm:text-2xl font-semibold text-purple-300 mb-6 text-center animate-slide-in delay-200">Frontend Developer & Creative Coder</h2>
         <p className="text-gray-200 text-lg sm:text-xl leading-relaxed mb-8 text-center animate-fade-in delay-400">
-          I am passionate about building beautiful, performant, and accessible web experiences. With a strong foundation in React, Next.js, and modern CSS, I love turning ideas into interactive, user-friendly products. My approach blends clean code, creative design, and a relentless drive to learn and grow.
+         I build scalable, performant, and accessible full-stack web applications using React, Next.js, Node.js, and MongoDB. With a strong focus on clean architecture, RESTful APIs, and modern UI development, I turn ideas into reliable, user-friendly products while continuously improving code quality, performance, and system design.
         </p>
         <ul className="flex flex-wrap justify-center gap-4 mb-8 animate-fade-in delay-600">
           <li className="bg-purple-800/60 px-4 py-2 rounded-full text-purple-200 font-medium shadow hover:scale-105 transition-transform">React</li>
