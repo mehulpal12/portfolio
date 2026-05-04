@@ -40,27 +40,17 @@ const projects = [
   description:
     "A production-oriented full-stack e-commerce application designed with a scalable backend and a modern, responsive frontend. The platform supports complete product lifecycle management, secure authentication, and role-based access control for users and administrators. It includes features such as dynamic product browsing, cart and checkout flows, order management, and optimized image handling using Cloudinary. The backend APIs are structured for performance and maintainability, ensuring efficient data handling and seamless user experience.",
   tech: [
-    "Next.js",
-    "React",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "JWT Authentication",
-    "Cloudinary",
-    "Tailwind CSS"
+    'React',
+    'Next.js',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'JWT Authentication',
+    'Cloudinary',
+    'Tailwind CSS'
   ],
-  highlights: [
-    "Implemented secure authentication and authorization using JWT with role-based access control (Admin/User)",
-    "Designed RESTful APIs for product management, cart operations, and order processing",
-    "Built dynamic product listing and filtering system for efficient browsing",
-    "Integrated Cloudinary for optimized image upload and delivery",
-    "Developed cart and checkout flow with persistent state management",
-    "Created admin dashboard for managing products, users, and orders",
-    "Ensured clean architecture and separation of concerns between frontend and backend",
-    "Optimized API performance with efficient MongoDB queries and indexing"
-  ],
-  link: "https://e-commerce-frontend-five-ruby.vercel.app/",
-  color: "from-emerald-500 via-teal-500 to-cyan-400"
+  link: 'https://e-commerce-frontend-p693bv72h-mehulpal12s-projects.vercel.app',
+  color: 'from-emerald-500 via-teal-500 to-cyan-400'
 },
  {
     title: "AI Chatbot Application",
