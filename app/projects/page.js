@@ -49,7 +49,7 @@ const projects = [
     'Cloudinary',
     'Tailwind CSS'
   ],
-  link: 'https://e-commerce-frontend-p693bv72h-mehulpal12s-projects.vercel.app',
+  link: 'https://e-commerce-frontend-five-ruby.vercel.app/',
   color: 'from-emerald-500 via-teal-500 to-cyan-400'
 },
  {
