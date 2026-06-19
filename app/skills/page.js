@@ -1,125 +1,127 @@
-"use client"
+"use client";
 import React from "react";
-import { SiReact, SiNextdotjs, SiTailwindcss, SiJavascript, SiTypescript, SiRedux, SiFramer, SiHtml5, SiCss3, SiGit, SiFigma, SiNodedotjs, SiExpress, SiMongodb, SiPostman, SiJsonwebtokens, SiCloudinary, SiGithub, SiVercel, SiRender, SiDocker } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import { 
+  SiReact, SiNextdotjs, SiTailwindcss, SiJavascript, SiTypescript, 
+  SiNodedotjs, SiExpress, SiPostman, SiJsonwebtokens, SiMongodb, 
+  SiPostgresql, SiRedis, SiPrisma, SiMongoose, SiRabbitmq, 
+  SiDocker, SiNginx, SiGithubactions, SiVercel, SiGit, 
+  SiGithub, SiCloudinary, SiClerk 
+} from "react-icons/si";
 
-const skills = [
-	{ name: "React", color: "from-blue-500 to-cyan-400", icon: <SiReact />, percent: 90 },
-	{ name: "Next.js", color: "from-gray-900 to-gray-700", icon: <SiNextdotjs />, percent: 85 },
-	{ name: "Tailwind CSS", color: "from-cyan-500 to-blue-300", icon: <SiTailwindcss />, percent: 92 },
-	{ name: "JavaScript", color: "from-yellow-400 to-yellow-200", icon: <SiJavascript />, percent: 95 },
-	{ name: "TypeScript", color: "from-blue-700 to-blue-400", icon: <SiTypescript />, percent: 80 },
-	{ name: "Redux", color: "from-purple-600 to-indigo-400", icon: <SiRedux />, percent: 80 },
-	{ name: "Framer Motion", color: "from-pink-500 to-pink-300", icon: <SiFramer />, percent: 70 },
-	{ name: "HTML5", color: "from-orange-500 to-yellow-300", icon: <SiHtml5 />, percent: 98 },
-	{ name: "CSS3", color: "from-blue-400 to-blue-200", icon: <SiCss3 />, percent: 95 },
-	{ name: "Git", color: "from-red-500 to-orange-400", icon: <SiGit />, percent: 85 },
-	{ name: "Figma", color: "from-pink-400 to-pink-200", icon: <SiFigma />, percent: 75 },
-	{ name: "Node.js", color: "from-green-600 to-green-400", icon: <SiNodedotjs />, percent: 85 },
-  { name: "Express.js", color: "from-gray-700 to-gray-500", icon: <SiExpress />, percent: 85 },
-  { name: "MongoDB", color: "from-green-700 to-green-500", icon: <SiMongodb />, percent: 80 },
-  { name: "REST APIs", color: "from-indigo-500 to-blue-400", icon: <SiPostman />, percent: 85 },
-  { name: "JWT Authentication", color: "from-red-500 to-orange-400", icon: <SiJsonwebtokens />, percent: 60 },
-  { name: "Cloudinary", color: "from-blue-500 to-purple-400", icon: <SiCloudinary />, percent: 60 },
-   { name: "Git", color: "from-red-500 to-orange-400", icon: <SiGit />, percent: 60 },
-  { name: "GitHub", color: "from-gray-800 to-gray-600", icon: <SiGithub />, percent: 85 },
-  { name: "Postman", color: "from-orange-500 to-orange-300", icon: <SiPostman />, percent: 60 },
-  { name: "Vercel", color: "from-black to-gray-700", icon: <SiVercel />, percent: 60 },
-  { name: "Docker (Basic)", color: "from-blue-600 to-cyan-400", icon: <SiDocker />, percent: 40 },
+const skillCategories = [
+  {
+    title: "Core Development Systems",
+    skills: [
+      { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
+      { name: "TypeScript", icon: <SiTypescript className="text-blue-400" /> },
+      { name: "React.js", icon: <SiReact className="text-cyan-400" /> },
+      { name: "Next.js", icon: <SiNextdotjs className="text-white" /> },
+      { name: "Tailwind CSS", icon: <SiTailwindcss className="text-cyan-400" /> },
+    ]
+  },
+  {
+    title: "Application Backend Engine",
+    skills: [
+      { name: "Node.js", icon: <SiNodedotjs className="text-green-500" /> },
+      { name: "Express.js", icon: <SiExpress className="text-zinc-400" /> },
+      { name: "REST APIs", icon: <SiPostman className="text-orange-400" /> },
+      { name: "JWT Auth", icon: <SiJsonwebtokens className="text-red-400" /> },
+      { name: "Clerk Auth", icon: <SiClerk className="text-purple-400" /> },
+    ]
+  },
+  {
+    title: "Databases & Memory Layers",
+    skills: [
+      { name: "MongoDB", icon: <SiMongodb className="text-emerald-500" /> },
+      { name: "PostgreSQL", icon: <SiPostgresql className="text-blue-400" /> },
+      { name: "Redis Cache", icon: <SiRedis className="text-red-500" /> },
+      { name: "Prisma ORM", icon: <SiPrisma className="text-indigo-400" /> },
+      { name: "Mongoose", icon: <SiMongoose className="text-red-600" /> },
+    ]
+  },
+  {
+    title: "Distributed Architecture & Cloud",
+    skills: [
+      { name: "Docker Platforms", icon: <SiDocker className="text-blue-500" /> },
+      { name: "AWS EC2 Infrastructure", icon: <FaAws className="text-amber-500" /> },
+      { name: "Nginx Gateway", icon: <SiNginx className="text-emerald-600" /> },
+      { name: "RabbitMQ Broker", icon: <SiRabbitmq className="text-orange-500" /> },
+      { name: "BullMQ Core", icon: <SiNodedotjs className="text-green-400" /> },
+    ]
+  },
+  {
+    title: "Deployment & Collaboration Utilities",
+    skills: [
+      { name: "Git Engine", icon: <SiGit className="text-red-500" /> },
+      { name: "GitHub Workspace", icon: <SiGithub className="text-white" /> },
+      { name: "GitHub Actions CI/CD", icon: <SiGithubactions className="text-blue-400" /> },
+      { name: "Vercel Edge", icon: <SiVercel className="text-white" /> },
+      { name: "Cloudinary CDN", icon: <SiCloudinary className="text-blue-400" /> },
+    ]
+  }
 ];
 
 const Skills = () => {
-	return (
-		<section className="relative min-h-[60vh] w-full bg-black overflow-hidden" id="skills">
-			<div className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-			<div className="relative z-10 flex flex-col items-center justify-center py-16 w-full">
-				<h2 className="text-4xl sm:text-5xl font-extrabold text-white mb-8 text-center animate-fade-in-up">
-					My Skills
-				</h2>
-				<div className="grid grid-cols-2 sm:grid-cols-3 sm:mx-8 md:grid-cols-4 gap-6 max-w-5xl mx-auto animate-fade-in delay-200">
-					{skills.map((skill, idx) => (
-						<div
-							key={skill.name}
-							className={`relative flex flex-col items-center justify-center px-8 py-4 rounded-2xl shadow-xl bg-white/10 backdrop-blur-md text-white text-xl font-semibold transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl border border-white/10 group animate-skill-float`}
-							style={{ animationDelay: `${idx * 0.12}s` }}
-						>
-							<span className="text-5xl mb-3 drop-shadow-lg group-hover:scale-125 transition-transform duration-300 animate-bounce-skill">
-								{skill.icon}
-							</span>
-							<span className="text-lg sm:text-xl text-center font-bold drop-shadow-lg animate-fade-in delay-200 mb-2">
-								{skill.name}
-							</span>
-							{/* Progress Bar */}
-							<div className="w-full h-3 bg-white/20 rounded-full mt-2 overflow-hidden">
-								<div
-									className={`h-full rounded-full bg-gradient-to-r ${skill.color}`}
-									style={{
-										width: `${skill.percent}%`,
-										transition: "width 1s cubic-bezier(.4,0,.2,1)",
-									}}
-								></div>
-							</div>
-							<span className="text-xs text-gray-200 mt-1">
-								{skill.percent}%
-							</span>
-						</div>
-					))}
-				</div>
-			</div>
-			<style jsx>{`
-				@keyframes fade-in-up {
-					0% {
-						opacity: 0;
-						transform: translateY(40px);
-					}
-					100% {
-						opacity: 1;
-						transform: translateY(0);
-					}
-				}
-				.animate-fade-in-up {
-					animation: fade-in-up 1s cubic-bezier(.4, 0, .2, 1) both;
-				}
-				@keyframes fade-in {
-					0% {
-						opacity: 0;
-					}
-					100% {
-						opacity: 1;
-					}
-				}
-				.animate-fade-in {
-					animation: fade-in 1.2s cubic-bezier(.4, 0, .2, 1) both;
-				}
-				.delay-200 {
-					animation-delay: .2s;
-				}
-				@keyframes skill-float {
-					0%,
-					100% {
-						transform: translateY(0);
-					}
-					50% {
-						transform: translateY(-12px);
-					}
-				}
-				.animate-skill-float {
-					animation: skill-float 2.5s ease-in-out infinite;
-				}
-				@keyframes bounce-skill {
-					0%,
-					100% {
-						transform: translateY(0);
-					}
-					50% {
-						transform: translateY(-8px);
-					}
-				}
-				.animate-bounce-skill {
-					animation: bounce-skill 1.5s infinite;
-				}
-			`}</style>
-		</section>
-	);
+  return (
+    <section id="skills" className="relative min-h-screen w-full bg-[#030303] flex items-center justify-center overflow-hidden py-24 px-4 sm:px-6 lg:px-8">
+      {/* Structural Ambient Background Grid Overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f29371a_1px,transparent_1px),linear-gradient(to_bottom,#1f29371a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] z-0" />
+      
+      {/* Background Radial Glow Nodes */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        <div className="absolute bottom-1/3 left-1/4 bg-purple-900/10 rounded-full w-[500px] h-[500px] blur-[130px] mix-blend-screen animate-pulse" style={{ animationDuration: '11s' }} />
+        <div className="absolute top-1/4 right-1/3 bg-blue-900/10 rounded-full w-[500px] h-[500px] blur-[130px] mix-blend-screen animate-pulse" style={{ animationDuration: '15s' }} />
+      </div>
+
+      <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col space-y-16">
+        
+        {/* Section Header Text Stack */}
+        <div className="text-center space-y-3">
+          <h2 className="text-sm font-semibold tracking-widest text-zinc-400 uppercase">Capabilities</h2>
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-2">
+            Technical <span className="color-change">Ecosystem</span>
+          </h1>
+          <p className="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            A comprehensive breakdown of frameworks, databases, and infrastructural systems I use to ship production-grade software.
+          </p>
+        </div>
+
+        {/* Categorized Layout Matrix */}
+        <div className="flex flex-col gap-8">
+          {skillCategories.map((category, catIdx) => (
+            <div 
+              key={catIdx} 
+              className="relative rounded-2xl bg-zinc-900/20 border border-zinc-800/50 backdrop-blur-md p-6 sm:p-8 shadow-xl"
+            >
+              <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-purple-500 to-blue-500 opacity-[0.03] pointer-events-none" />
+              
+              <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-6 border-l-2 border-purple-500/50 pl-3">
+                {category.title}
+              </h3>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                {category.skills.map((skill, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col items-center justify-center p-4 rounded-xl bg-zinc-950/40 border border-zinc-800/40 hover:border-zinc-700/60 hover:bg-zinc-900/30 transition-all duration-200 group cursor-default"
+                  >
+                    <div className="text-3xl mb-2.5 transition-transform duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.4)]">
+                      {skill.icon}
+                    </div>
+                    <span className="text-xs font-medium text-zinc-400 group-hover:text-zinc-200 transition-colors text-center">
+                      {skill.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
 };
 
 export default Skills;
