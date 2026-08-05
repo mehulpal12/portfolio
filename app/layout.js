@@ -1,28 +1,34 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/smooth-scroll";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata = {
-  title: "Mehul Pal - Software Engineer",
-  description: "Personal portfolio showcasing projects, skills, and contact info of Mehul Pal, a passionate software engineer specializing in frontend development.",
+  title: "ENGINEER-M | Mehul Pal - Full Stack Web Developer",
+  description: " Full Stack Web Developer and AI Enthusiast. Specializing in building high-scale, production-grade web applications with cutting-edge technologies.",
+  keywords: ["Software Engineer", "Frontend Craftsmanship", "Next.js", "React Three Fiber", "TypeScript", "System Design"],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+      <body suppressHydrationWarning
+        className={`${spaceGrotesk.variable} ${inter.variable} font-sans bg-[#050505] text-zinc-100 antialiased selection:bg-[#FF6B6B]/30 selection:text-[#FF6B6B] overflow-x-hidden`}
       >
-        {children}
+        <SmoothScroll>
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

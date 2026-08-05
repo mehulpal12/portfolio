@@ -1,96 +1,141 @@
 "use client";
-import React from "react";
-import useAnimatedColorChange from '../lib/useAnimatedColorChange';
 
-const Sections = () => {
-  useAnimatedColorChange('color-change', 2000);
+import React, { useEffect, useRef } from "react";
+import { ArrowUpRight, Sparkles, Terminal, Code2, Cpu } from "lucide-react";
+import Hero3DGlobe from "@/components/hero-3d-globe";
+
+export default function HeroSection() {
+  const heroTextRef = useRef(null);
+
+  useEffect(() => {
+    let ctx;
+    const initGSAP = async () => {
+      try {
+        const { gsap } = await import("gsap");
+        if (heroTextRef.current) {
+          ctx = gsap.context(() => {
+            gsap.fromTo(
+              ".hero-animate-element",
+              {
+                opacity: 0,
+                y: 25,
+                filter: "blur(10px)",
+              },
+              {
+                opacity: 1,
+                y: 0,
+                filter: "blur(0px)",
+                duration: 0.85,
+                stagger: 0.12,
+                ease: "power3.out",
+              }
+            );
+          }, heroTextRef);
+        }
+      } catch (err) {
+        console.warn("GSAP hero animation fallback:", err);
+      }
+    };
+
+    initGSAP();
+
+    return () => {
+      if (ctx) ctx.revert();
+    };
+  }, []);
 
   return (
-    <section id="/" className="relative min-h-screen w-full bg-[#030303] flex items-center justify-center overflow-hidden py-32 px-4 sm:px-6 lg:px-8">
-      {/* Grid Pattern Background overlay matching global aesthetic */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f29371a_1px,transparent_1px),linear-gradient(to_bottom,#1f29371a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] z-0" />
-      
-      {/* Absolute Radial Blur Glows */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-purple-900/10 rounded-full w-[600px] h-[600px] blur-[140px] mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute top-1/3 left-1/4 bg-blue-900/10 rounded-full w-[400px] h-[400px] blur-[120px] mix-blend-screen animate-pulse" style={{ animationDuration: '12s' }} />
-      </div>
+    <section 
+      id="/" 
+      className="relative min-h-screen w-full bg-[#050505] bg-noise grid-bg flex items-center justify-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+    >
+      {/* Ambient Glows */}
+      <div className="absolute top-1/4 left-5 w-64 sm:w-96 h-64 sm:h-96 bg-[#FF6B6B]/10 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 right-5 w-72 sm:w-[500px] h-72 sm:h-[500px] bg-[#8B5CF6]/10 rounded-full blur-[120px] sm:blur-[160px] pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center space-y-8">
+      <div className="relative z-10 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
         
-        {/* Top Status Pill Tag */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/60 border border-zinc-800/80 backdrop-blur-sm shadow-xl transition-transform hover:scale-105 duration-300">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-semibold text-zinc-400 tracking-wide">
-            Welcome to My <span className="color-change">Universe</span>
-          </span>
+        {/* Left Column: Typographic Intro & CTAs */}
+        <div ref={heroTextRef} className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 text-left">
+          
+          {/* Top Status Pill Tag */}
+          <div className="hero-animate-element inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full glass-panel border-white/10 w-fit">
+            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6B6B] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#FF6B6B]"></span>
+            </span>
+            <span className="text-[11px] sm:text-xs font-mono font-medium tracking-wide text-zinc-300">
+              MEHUL PAL | FULL-STACK & SYSTEMS ENGINEER
+            </span>
+          </div>
+
+          {/* Main Headline */}
+          <div className="space-y-3 sm:space-y-4">
+            <h1 className="hero-animate-element font-heading text-3xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight text-white leading-[1.08] sm:leading-[1.02]">
+              Building <span className="text-gradient-coral">Scalable</span> & Asynchronous Systems.
+            </h1>
+            <p className="hero-animate-element max-w-xl text-sm sm:text-lg text-zinc-400 font-sans leading-relaxed">
+              I build high-scale, performant, and accessible full-stack web platforms using Next.js, Node.js, Express, MongoDB, PostgreSQL, and Redis. Specializing in microservices, real-time WebSockets, and cloud architectures.
+            </p>
+          </div>
+
+          {/* Key Metrics / Highlights Bar */}
+          <div className="hero-animate-element grid grid-cols-3 gap-2 sm:gap-4 pt-2 border-y border-white/5 py-3.5 sm:py-4 max-w-lg">
+            <div>
+              <div className="font-heading text-xl sm:text-3xl font-bold text-white">4+</div>
+              <div className="text-[10px] sm:text-xs font-mono text-zinc-500 uppercase tracking-wider">Fullstack Apps</div>
+            </div>
+            <div>
+              <div className="font-heading text-xl sm:text-3xl font-bold text-[#FF6B6B]">99.9%</div>
+              <div className="text-[10px] sm:text-xs font-mono text-zinc-500 uppercase tracking-wider">Uptime SLA</div>
+            </div>
+            <div>
+              <div className="font-heading text-xl sm:text-3xl font-bold text-[#8B5CF6]">&lt;18ms</div>
+              <div className="text-[10px] sm:text-xs font-mono text-zinc-500 uppercase tracking-wider">P99 Latency</div>
+            </div>
+          </div>
+
+          {/* Primary CTAs */}
+          <div className="hero-animate-element flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center pt-2">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-[#FF6B6B] text-black font-heading font-bold text-xs sm:text-sm tracking-wide coral-glow coral-glow-hover active:scale-95 transition-all duration-200"
+            >
+              <span>Explore Projects</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://github.com/mehulpal12"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl glass-panel-interactive text-white font-heading font-semibold text-xs sm:text-sm tracking-wide active:scale-95 transition-all duration-200"
+            >
+              <Code2 className="w-4 h-4 text-[#8B5CF6]" />
+              <span>GitHub @mehulpal12</span>
+            </a>
+          </div>
+
         </div>
 
-        {/* Main Dynamic Headline Hierarchy */}
-        <div className="space-y-3">
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tight text-white color-change leading-none">
-            MERN Stack Developer
-          </h1>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-zinc-400 tracking-tight">
-            & Creative Coder
-          </h2>
-        </div>
+        {/* Right Column: 3D Globe */}
+        <div className="lg:col-span-5 flex items-center justify-center pt-4 lg:pt-0">
+          <div className="w-full relative glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-6 border-white/10 overflow-hidden group">
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex items-center gap-2 px-2.5 py-1 rounded-full bg-zinc-900/80 border border-zinc-800 text-[10px] sm:text-[11px] font-mono text-zinc-400 backdrop-blur-sm">
+              <Terminal className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FF6B6B]" />
+              <span>3D Globe Viewport (R3F)</span>
+            </div>
 
-        {/* Short Executive Bio Summary */}
-        <p className="max-w-2xl mx-auto text-zinc-400 text-sm sm:text-base md:text-lg leading-relaxed">
-          I build scalable, responsive full-stack web applications using modern technologies like React, Next.js, Node.js, and MongoDB. I focus on writing clean, efficient code, designing robust APIs, and delivering high-performance user experiences.
-        </p>
-
-        {/* Primary Interactive CTA Interfaces */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-center pt-4 w-full sm:w-auto">
-          <a 
-            href="#projects" 
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white text-black text-sm font-bold shadow-xl hover:bg-zinc-200 active:scale-[0.98] transition-all duration-150"
-          >
-            Explore Projects
-          </a>
-          <a 
-            href="#contact" 
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800 text-white text-sm font-semibold shadow-xl hover:bg-zinc-800/60 hover:border-zinc-700 active:scale-[0.98] transition-all duration-150 backdrop-blur-sm"
-          >
-            Contact Me
-          </a>
-        </div>
-
-        {/* Secondary Social Channels Connection Bar */}
-        <div className="pt-12 w-full max-w-xs border-t border-zinc-800/40 flex items-center justify-center gap-5">
-          <a 
-            href="https://github.com/mehulpal12" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="w-10 h-10 rounded-xl bg-zinc-900/40 border border-zinc-800/80 flex items-center justify-center text-zinc-500 hover:text-white hover:border-zinc-700 transition-all group shadow-md"
-            aria-label="GitHub Portal"
-          >
-            <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.7.42.36.79 1.09.79 2.2 0 1.59-.01 2.87-.01 3.26 0 .31.21.68.8.56C20.71 21.39 24 17.08 24 12c0-6.27-5.23-11.5-12-11.5z"/></svg>
-          </a>
-
-          <a 
-            href="https://www.linkedin.com/in/mehul-pal-3ab6891b2/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="w-10 h-10 rounded-xl bg-zinc-900/40 border border-zinc-800/80 flex items-center justify-center text-zinc-500 hover:text-white hover:border-zinc-700 transition-all group shadow-md"
-            aria-label="LinkedIn Network"
-          >
-            <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-9h3v9zm-1.5-10.28c-.97 0-1.75-.79-1.75-1.75s.78-1.75 1.75-1.75 1.75.78 1.75 1.75-.78 1.75-1.75 1.75zm15.5 10.28h-3v-4.5c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.58h-3v-9h2.88v1.23h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.6 2 3.6 4.59v4.72z"/></svg>
-          </a>
-
-          <a 
-            href="mailto:mehulpal7678@gmail.com" 
-            className="w-10 h-10 rounded-xl bg-zinc-900/40 border border-zinc-800/80 flex items-center justify-center text-zinc-500 hover:text-white hover:border-zinc-700 transition-all group shadow-md"
-            aria-label="Direct Email Relay"
-          >
-            <svg className="w-5 h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          </a>
+            {/* Render 3D Canvas */}
+            <Hero3DGlobe />
+            
+            <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 text-[9px] sm:text-[10px] font-mono text-zinc-500">
+              [ Drag to Rotate ]
+            </div>
+          </div>
         </div>
 
       </div>
     </section>
   );
-};
-
-export default Sections;
+}

@@ -1,20 +1,17 @@
 import Navbar from "@/components/navbar";
-import Image from "next/image";
-import About from "@/app/about/page";
-import Skill from "@/app/skills/page";
-import Sections from "@/components/sections";
-import Project from "@/app/projects/page";
-import Contact from "@/app/contact/page";
+import HeroSection from "@/components/sections";
+import SkillGalaxy from "@/components/skills";
+import BentoProjectsGrid from "@/components/projects";
+import FooterWidgets from "@/components/footer-widgets";
 
 export default function Home() {
   return (
-   <>
-    <Navbar/>
-    <Sections/>
-    <About/>
-    <Skill/>
-    <Project/>
-    <Contact/>
-   </>
+    <main className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-[#FF6B6B]/30 selection:text-[#FF6B6B]">
+      <Navbar />
+      <HeroSection />
+      <SkillGalaxy />
+      <BentoProjectsGrid />
+      <FooterWidgets />
+    </main>
   );
 }

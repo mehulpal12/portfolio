@@ -1,43 +1,39 @@
 "use client";
+
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X, Command as CommandIcon, Sparkles } from "lucide-react";
+import CommandPalette from "@/components/command-palette";
 
 const navLinks = [
-  { name: "Home", href: "#" },
-  { name: "About", href: "#about" },
+  { name: "Hero", href: "#" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
 
-const Navbar = () => {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [cmdPaletteOpen, setCmdPaletteOpen] = useState(false);
 
-  // Monitor scroll behavior to switch background states
   useEffect(() => {
-    const handleNavbarBackground = () => {
+    const handleScroll = () => {
       if (window.scrollY > 20) {
         setScrolled(true);
       } else {
         setScrolled(false);
       }
     };
-    window.addEventListener("scroll", handleNavbarBackground);
-    return () => window.removeEventListener("scroll", handleNavbarBackground);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Programmatic Smooth Scroll Handler with Custom Nav Height Offset
-  const handleScroll = (e, href) => {
+  const handleNavClick = (e, href) => {
     e.preventDefault();
-    setMenuOpen(false); // Instantly collapse mobile menu drawer on click
+    setMenuOpen(false);
 
     if (href === "#") {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -45,9 +41,7 @@ const Navbar = () => {
     const element = document.getElementById(targetId);
 
     if (element) {
-      // 80px offset matching your layout spacing metrics
       const offsetPosition = element.offsetTop - 80;
-
       window.scrollTo({
         top: offsetPosition,
         behavior: "smooth",
@@ -56,80 +50,123 @@ const Navbar = () => {
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 border-b ${
-        scrolled
-          ? "bg-[#030303]/70 backdrop-blur-md border-zinc-800/40 py-3"
-          : "bg-transparent border-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-        
-        {/* Left Section: Premium Branding Layout */}
-        <div className="flex flex-col group cursor-pointer" onClick={(e) => handleScroll(e, "#")}>
-          <span className="text-lg font-black tracking-tight text-white transition-colors duration-300 group-hover:text-zinc-300">
-            Mehul Pal
-          </span>
-          <span className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 transition-colors duration-300 group-hover:text-purple-400 -mt-0.5">
-            Systems Engineering
-          </span>
-        </div>
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-8 py-3 sm:py-4 transition-all duration-300 pointer-events-none">
+        <nav
+          className={`max-w-7xl mx-auto rounded-2xl transition-all duration-500 pointer-events-auto ${
+            scrolled
+              ? "glass-panel shadow-2xl shadow-black/80 py-2.5 sm:py-3 px-4 sm:px-6 border-white/10"
+              : "bg-transparent py-3 sm:py-4 px-4 sm:px-6 border-transparent"
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            
+            {/* Brand Logo */}
+            <div 
+              onClick={(e) => handleNavClick(e, "#")}
+              className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group"
+            >
+              <div className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-zinc-900 border border-zinc-800 group-hover:border-[#FF6B6B]/50 transition-colors shadow-inner">
+                <span className="font-heading font-black text-xs sm:text-sm text-[#FF6B6B]">M</span>
+                <div className="absolute -inset-0.5 rounded-xl bg-[#FF6B6B]/20 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-heading text-xs sm:text-sm font-bold tracking-tight text-white group-hover:text-zinc-200 transition-colors">
+                  ENGINEER-M
+                </span>
+                <span className="text-[9px] sm:text-[10px] font-mono tracking-widest text-zinc-500 uppercase -mt-0.5">
+                  Mehul Pal
+                </span>
+              </div>
+            </div>
 
-        {/* Center Section: Floating Pill Desktop Links */}
-        <div className="hidden md:flex items-center bg-zinc-900/30 border border-zinc-800/60 rounded-full px-2 py-1.5 backdrop-blur-sm shadow-xl">
-          <ul className="flex items-center gap-1">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Button
-                  asChild
-                  variant="ghost"
-                  className="text-zinc-400 hover:text-white hover:bg-zinc-800/40 px-4 py-1.5 h-auto rounded-full text-xs font-semibold tracking-wide transition-all"
+            {/* Center: Desktop Links */}
+            <div className="hidden md:flex items-center gap-1 bg-zinc-900/60 border border-white/5 rounded-full px-3 py-1.5 backdrop-blur-md">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white hover:bg-white/5 transition-all duration-200"
                 >
-                  <a href={link.href} onClick={(e) => handleScroll(e, link.href)}>
-                    {link.name}
-                  </a>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Right Section: Mobile Menu Trigger Pin */}
-        <div className="md:hidden">
-          <button
-            className="p-2 rounded-xl bg-zinc-900/40 border border-zinc-800/80 text-zinc-400 hover:text-white transition-all outline-none"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label="Toggle Navigation Ecosystem"
-          >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Slide Overlay Mobile Navigation Drawer */}
-      <div
-        className={`fixed inset-x-0 top-[65px] w-full bg-[#030303]/95 border-b border-zinc-800/80 backdrop-blur-lg transition-all duration-300 md:hidden z-40 ${
-          menuOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"
-        }`}
-      >
-        <ul className="flex flex-col gap-2 py-6 px-6">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <Button
-                asChild
-                variant="ghost"
-                className="text-zinc-400 hover:text-white hover:bg-zinc-900/40 w-full justify-start px-4 py-3 rounded-xl text-sm font-medium transition-all"
-              >
-                <a href={link.href} onClick={(e) => handleScroll(e, link.href)}>
                   {link.name}
                 </a>
-              </Button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
-  );
-};
+              ))}
+            </div>
 
-export default Navbar;
+            {/* Right: Desktop Availability & Command Palette */}
+            <div className="hidden sm:flex items-center gap-3">
+              <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-800/40 text-emerald-400 text-xs font-mono">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span>Available</span>
+              </div>
+
+              <button
+                onClick={() => setCmdPaletteOpen(true)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white text-xs font-mono transition-all group"
+                aria-label="Open Command Palette"
+              >
+                <CommandIcon className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#FF6B6B] transition-colors" />
+                <span className="hidden xl:inline">Search</span>
+                <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-zinc-800 text-zinc-400 border border-zinc-700">
+                  Ctrl K
+                </kbd>
+              </button>
+            </div>
+
+            {/* Mobile Controls */}
+            <div className="flex items-center gap-2 md:hidden">
+              <button
+                onClick={() => setCmdPaletteOpen(true)}
+                className="p-2 sm:p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-white"
+                aria-label="Command Search"
+              >
+                <CommandIcon className="w-4 h-4 text-[#FF6B6B]" />
+              </button>
+              <button
+                onClick={() => setMenuOpen((prev) => !prev)}
+                className="p-2 sm:p-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-zinc-300 hover:text-white"
+                aria-label="Toggle Mobile Menu"
+              >
+                {menuOpen ? <X className="w-4 h-4 text-white" /> : <Menu className="w-4 h-4 text-white" />}
+              </button>
+            </div>
+
+          </div>
+        </nav>
+
+        {/* Mobile Backdrop Overlay & Drawer Menu */}
+        {menuOpen && (
+          <div className="mt-2 max-w-7xl mx-auto rounded-2xl glass-panel p-4 md:hidden animate-in fade-in slide-in-from-top-2 duration-200 pointer-events-auto border-white/10 shadow-2xl">
+            <div className="flex flex-col gap-1.5">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:text-white hover:bg-white/5 active:bg-white/10 transition-all flex items-center justify-between"
+                >
+                  <span>{link.name}</span>
+                  <span className="text-zinc-600 text-xs font-mono">→</span>
+                </a>
+              ))}
+
+              <div className="mt-2 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs font-mono text-emerald-400 px-3 py-1.5 bg-emerald-950/30 rounded-xl border border-emerald-800/30">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Available for Fullstack Opportunities</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Global Command Palette Modal */}
+      <CommandPalette isOpen={cmdPaletteOpen} setIsOpen={setCmdPaletteOpen} />
+    </>
+  );
+}
