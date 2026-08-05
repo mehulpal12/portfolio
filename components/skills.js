@@ -76,7 +76,7 @@ export default function SkillGalaxy() {
         <div className="space-y-3 sm:space-y-4 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-white/10 text-xs font-mono text-[#8B5CF6]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>MEHUL PAL'S TECH STACK</span>
+            <span>MEHUL PAL&apos;S TECH STACK</span>
           </div>
 
           <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white">

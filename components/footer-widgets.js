@@ -131,10 +131,10 @@ export default function FooterWidgets() {
             </div>
             
             <h2 className="font-heading text-2xl sm:text-4xl font-bold text-white">
-              Let's Build Something <span className="text-gradient-coral">Extraordinary</span>.
+              Let&apos;s Build Something <span className="text-gradient-coral">Extraordinary</span>.
             </h2>
             <p className="text-zinc-400 text-xs sm:text-sm font-sans leading-relaxed">
-              Looking for a fullstack engineer proficient in Next.js, Node.js, Express, MongoDB, PostgreSQL, and distributed microservices? Let's get in touch.
+              Looking for a fullstack engineer proficient in Next.js, Node.js, Express, MongoDB, PostgreSQL, and distributed microservices? Let&apos;s get in touch.
             </p>
           </div>
 

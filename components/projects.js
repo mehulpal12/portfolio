@@ -173,7 +173,7 @@ export default function BentoProjectsGrid() {
         <div className="space-y-4 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-white/10 text-xs font-mono text-[#FF6B6B]">
             <FolderGit2 className="w-3.5 h-3.5" />
-            <span>MEHUL PAL'S FEATURED SHOWCASE</span>
+            <span>MEHUL PAL&apos;S FEATURED SHOWCASE</span>
           </div>
 
           <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white">
